@@ -1,0 +1,32 @@
+[package]
+name = "passman"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ramp = {package="ramp2", path="../ramp"}
+chk = {package="chk", path="../chk"}
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+air = {path = "../air"}
+
+[lib]
+name="main"
+crate-type=["staticlib", "cdylib", "rlib"]
+
+
+[package.metadata]
+icon_path = "/Users/testor/testbuild/icon.png"
+assets_path = "/Users/testor/testbuild/assets"
+
+[package.metadata.android]
+package="com.passman.ramp"
+target_sdk_version=31
+
+[package.metadata.ios]
+bundle_id="com.passman.ramp"
+
+[target.aarch64-linux-android]
+linker = "aarch64-linux-android26-clang"
+ar = "llvm-ar"
