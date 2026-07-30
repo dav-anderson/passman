@@ -24,8 +24,7 @@ struct PasswordsBuilder {
 }
 
 impl PageBuilder for PasswordsBuilder {
-    //TODO probably will be deprecated once we have the backend wired in,
-    // for now, this is what allows for persistent real time edits
+    //Listener that runs on every tick and triggers a rebuild in the event of stale state
     fn poll(&mut self, _ctx: &mut Context) -> bool {
         let current = self.store.lock().unwrap().clone();
         let changed = current != self.seen;
@@ -104,6 +103,7 @@ struct ViewPasswordBuilder {
 }
 
 impl PageBuilder for ViewPasswordBuilder {
+    //Listener that runs on every tick and triggers a rebuild in the event of stale state
     fn poll(&mut self, _ctx: &mut Context) -> bool {
         let current = self.store.lock().unwrap()[self.index].clone();
         let changed = current != self.seen;
